@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Chi Tiết  - Cấp THPT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a; /* Xanh đậm trang nhã */
+            --secondary-color: #d97706; /* Vàng cam nhẹ làm điểm nhấn */
+            --bg-color: #f4f4f9;
+            --text-main: #333333;
+            --card-bg: #ffffff;
+            --highlight-yellow: #ffff00;
+            --highlight-red-bg: #ff0000;
+            --highlight-red-text: #ff0000;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 26px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header .sub-header {
+            font-size: 16px;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Category Header Styles */
+        .category-block {
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            background-color: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 8px 8px 0 0;
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 0;
+        }
+
+        .category-title {
+            color: var(--primary-color);
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title i {
+            color: var(--secondary-color);
+        }
+
+        /* Special Note Styles from Excel */
+        .special-note-box {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--highlight-red-text);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+            min-width: 800px; /* Đảm bảo không quá co lại trên di động */
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f9fafb;
+            font-weight: 700;
+            color: #4b5563;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Specific Highlight Classes from image_3.png */
+        .gender-nam { color: #2563eb; }
+        .gender-nu { color: #db2777; }
+        
+        .unit-highlight-yellow {
+            background-color: var(--highlight-yellow) !important;
+        }
+        
+        .supplementary-box {
+            display: inline-block;
+            background-color: var(--highlight-red-bg);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Table Merging Helpers */
+        .merged-stt-cell {
+            vertical-align: middle;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            background-color: white !important;
+        }
+
+        /* Closing Text */
+        .closing {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e7ff;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 20px;
+            }
+            th, td {
+                padding: 8px;
+                font-size: 14px;
+            }
+            .category-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>DANH SÁCH VẬN ĐỘNG VIÊN DỰ THI</h1>
+            <div class="sub-header">Trích xuất chi tiết từ kế hoạch thi đấu Giải Thể Thao Học Sinh TPHCM</div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-hand-fist"></i> 10. LÃO MAI QUYỀN - CÁ NHÂN NAM</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="5%">STT</th>
+                            <th width="30%">HỌ VÀ TÊN</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="10%">GIỚI TÍNH</th>
+                            <th width="25%">ĐƠN VỊ</th>
+                            <th width="15%">SỐ THĂM/GHI CHÚ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>3</td>
+                            <td>Bùi Văn Long</td>
+                            <td>9/16/2010</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>77000718-THPT Nguyễn Bỉnh Khiêm</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Nguyễn Hùng</td>
+                            <td>11/7/2008</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>77000718-THPT Nguyễn Bỉnh Khiêm</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>Mai Công Thành</td>
+                            <td>28/09/2010</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>77748508-THCS Trần Đại Nghĩa</td>
+                            <td style="text-align: center;"><span class="supplementary-box">BỔ SUNG</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-hand-fist"></i> 11. LÃO MAI QUYỀN - CÁ NHÂN NỮ</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="5%">STT</th>
+                            <th width="30%">HỌ VÀ TÊN</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="10%">GIỚI TÍNH</th>
+                            <th width="25%">ĐƠN VỊ</th>
+                            <th width="15%">SỐ THĂM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>5</td><td>Nguyễn Thị Yến Nhi</td><td>6/16/2010</td><td><span class="gender-nu">Nữ</span></td><td>77000718-THPT Nguyễn Bỉnh Khiêm</td><td></td></tr>
+                        <tr><td>6</td><td>Trần Thanh Ngọc Trâm</td><td>3/2/2009</td><td><span class="gender-nu">Nữ</span></td><td>77000718-THPT Nguyễn Bỉnh Khiêm</td><td></td></tr>
+                        <tr><td>7</td><td>Nguyễn Thị Thanh Tuyền</td><td>1/16/2009</td><td><span class="gender-nu">Nữ</span></td><td>77000718-THPT Nguyễn Bỉnh Khiêm</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-khanda"></i> 1. CĂN BẢN CÔNG PHÁP 45 ĐỘNG TÁC - CÁ NHÂN NAM</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="5%">STT</th>
+                            <th width="30%">HỌ VÀ TÊN</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="10%">GIỚI TÍNH</th>
+                            <th width="25%">ĐƠN VỊ</th>
+                            <th width="15%">SỐ THĂM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>9</td><td>Bùi Văn Long</td><td>9/16/2010</td><td><span class="gender-nam">Nam</span></td><td>77000718-THPT Nguyễn Bỉnh Khiêm</td><td></td></tr>
+                        <tr><td>10</td><td>Nguyễn Hùng</td><td>11/7/2008</td><td><span class="gender-nam">Nam</span></td><td>77000718-THPT Nguyễn Bỉnh Khiêm</td><td></td></tr>
+                        <tr><td>11</td><td>Phan Hoàng An</td><td>1/26/2009</td><td><span class="gender-nam">Nam</span></td><td>77000718-THPT Nguyễn Bỉnh Khiêm</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-khanda"></i> 2. CĂN BẢN CÔNG PHÁP 45 ĐỘNG TÁC - CÁ NHÂN NỮ</h2>
+            </div>
+            <div class="special-note-box">
+                <i class="fas fa-exclamation-triangle"></i> Ghi chú Excel: Đơn vị đăng ký 4 VĐV
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="5%">STT</th>
+                            <th width="30%">HỌ VÀ TÊN</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="10%">GIỚI TÍNH</th>
+                            <th width="40%">ĐƠN VỊ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>9</td><td>Trần Thị Ngọc Thu</td><td>21/11/2008</td><td><span class="gender-nu">Nữ</span></td><td class="unit-highlight-yellow">77000718-THPT Nguyễn Bỉnh Khiêm</td></tr>
+                        <tr><td>10</td><td>Phạm Thị Trúc Ngân</td><td>8/12/2008</td><td><span class="gender-nu">Nữ</span></td><td class="unit-highlight-yellow">77000718-THPT Nguyễn Bỉnh Khiêm</td></tr>
+                        <tr><td>11</td><td>Nguyễn Thị Yến Nhi</td><td>6/16/2010</td><td><span class="gender-nu">Nữ</span></td><td class="unit-highlight-yellow">77000718-THPT Nguyễn Bỉnh Khiêm</td></tr>
+                        <tr><td>12</td><td>Nguyễn Thị Thanh Tuyền</td><td>1/16/2009</td><td><span class="gender-nu">Nữ</span></td><td class="unit-highlight-yellow">77000718-THPT Nguyễn Bỉnh Khiêm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-users"></i> 3. CĂN BẢN CÔNG PHÁP 45 ĐỘNG TÁC - ĐỒNG ĐỘI NAM</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="10%">STT TEAM</th>
+                            <th width="35%">HỌ VÀ TÊN VĐV</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="15%">GIỚI TÍNH</th>
+                            <th width="25%">ĐƠN VỊ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="4" class="merged-stt-cell">4</td>
+                            <td>Bùi Văn Long</td>
+                            <td>9/16/2010</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Nguyễn Hùng</td>
+                            <td>11/7/2008</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Nguyễn Hoàng Giang</td>
+                            <td>10/5/2009</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Phan Hoàng An</td>
+                            <td>1/26/2009</td>
+                            <td><span class="gender-nam">Nam</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-users"></i> 4. CĂN BẢN CÔNG PHÁP 45 ĐỘNG TÁC - ĐỒNG ĐỘI NỮ</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="10%">STT TEAM</th>
+                            <th width="35%">HỌ VÀ TÊN VĐV</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="15%">GIỚI TÍNH</th>
+                            <th width="25%">ĐƠN VỊ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="4" class="merged-stt-cell">6</td>
+                            <td>Trần Thị Ngọc Thu</td>
+                            <td>21/11/2008</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Phạm Thị Trúc Ngân</td>
+                            <td>8/12/2008</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Nguyễn Thị Yến Nhi</td>
+                            <td>6/16/2010</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Nguyễn Thị Thanh Tuyền</td>
+                            <td>1/16/2009</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-header">
+                <h2 class="category-title"><i class="fas fa-user-ninja"></i> 9. ĐỐI LUYỆN</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="10%">STT TEAM</th>
+                            <th width="35%">HỌ VÀ TÊN VĐV</th>
+                            <th width="15%">NĂM SINH</th>
+                            <th width="15%">GIỚI TÍNH</th>
+                            <th width="25%">ĐƠN VỊ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3" class="merged-stt-cell">2</td>
+                            <td>Tô Quế Trâm</td>
+                            <td>7/23/2008</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Bùi Trần Nguyệt Nhi</td>
+                            <td>12/10/2008</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                        <tr>
+                            <td>Trần Thanh Ngọc Trâm</td>
+                            <td>3/2/2009</td>
+                            <td><span class="gender-nu">Nữ</span></td>
+                            <td>THPT Nguyễn Bỉnh Khiêm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="closing">
+            CẤP THPT
+        </div>
+    </div>
+
+</body>
+</html>
